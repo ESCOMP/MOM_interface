@@ -4026,6 +4026,14 @@ Global:
             $OCN_GRID in ["tx2_3v2", "tx2_3v3"] and $TEST: = - ( - $NTASKS_OCN // 256)
             $OCN_GRID == "tx2_0v1" and $TEST: = - ( - $NTASKS_OCN // 256)
             $OCN_GRID == "tx0.25v1": = - ( - $NTASKS_OCN // 128)
+    MASKTABLE:
+        description: |
+            "default = 'MOM_mask_table', or 'MOM_auto_mask_table' if AUTO_MASKTABLE is true.
+            The mask table file. The instance suffix keeps the instances of a
+            multi-instance run from overwriting each other's file."
+        datatype: string
+        value:
+            $OCN_GRID in ["tx2_3v2", "tx2_3v3", "tx0.25v1"]: = f'MOM_auto_mask_table{$INST_SUFFIX}'
     GEOM_FILE:
         description: |
             default = ocean_geometry.nc
