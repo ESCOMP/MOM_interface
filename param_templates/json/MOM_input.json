@@ -56,15 +56,6 @@
             "$MOM6_VERTICAL_GRID == \"sigma_shelf_zstar\"": 36
          }
       },
-      "USE_LEGACY_DIABATIC_DRIVER": {
-         "description": "\"[Boolean] default = True\nIf true, use the a legacy version of the diabatic subroutine.\nThis is temporary and is needed avoid change in answers.\"\n",
-         "datatype": "logical",
-         "units": "Boolean",
-         "value": {
-            "$OCN_GRID in [\"tx2_3v2\", \"tx2_3v3\"]": false,
-            "$OCN_GRID == \"tx2_0v1\"": false
-         }
-      },
       "HREF_FOR_MLD": {
          "description": "\"[m] default = 0.0\nReference depth used to calculate the potential density used to find the mixed\nlayer depth based on a delta rho = 0.03 kg/m3.\"\n",
          "datatype": "real",
@@ -1222,13 +1213,21 @@
          "value": true
       },
       "BT_PROJECT_VELOCITY": {
-         "description": "\"[Boolean] default = False\nIf true, step the barotropic velocity first and project\nout the velocity tendancy by 1+BEBT when calculating the\ntransport.  The default (false) is to use a predictor\ncontinuity step to find the pressure field, and then\nto do a corrector continuity step using a weighted\naverage of the old and new velocities, with weights\nof (1-BEBT) and BEBT.\"\n",
+         "description": "\"[Boolean] default = True\nIf true, step the barotropic velocity first and project\nout the velocity tendancy by 1+BEBT when calculating the\ntransport.  The default (false) is to use a predictor\ncontinuity step to find the pressure field, and then\nto do a corrector continuity step using a weighted\naverage of the old and new velocities, with weights\nof (1-BEBT) and BEBT.\"\n",
          "datatype": "logical",
          "units": "Boolean",
          "value": {
             "$OCN_GRID in [\"tx2_3v2\", \"tx2_3v3\"]": true,
             "$OCN_GRID == \"tx2_0v1\"": true,
             "$OCN_GRID == \"tx0.25v1\"": true
+         }
+      },
+      "BT_NONLIN_STRESS": {
+         "description": "\"[Boolean] default = True\nIf true, use the full depth of the ocean at the start of the barotropic\nstep when calculating the surface stress contribution to the barotropic\naccelerations.  Otherwise use the depth based on bathyT.\"\n",
+         "datatype": "logical",
+         "units": "Boolean",
+         "value": {
+            "$OCN_GRID in [\"tx2_3v2\", \"tx2_3v3\", \"tx2_0v1\"]": false
          }
       },
       "BT_THICK_SCHEME": {
@@ -3288,6 +3287,14 @@
          "datatype": "string",
          "value": {
             "$COMP_WAV == \"ww3\" and $MOM6_WW3_CPL_METHOD == \"most\"": true
+         }
+      },
+      "ROBUST_STOKES_PGF": {
+         "description": "\"[Boolean] default = True\nIf true, use expressions to calculate the Stokes-induced pressure gradient\nanomalies that are more accurate in the limit of thin layers.\"\n",
+         "datatype": "logical",
+         "units": "Boolean",
+         "value": {
+            "$COMP_WAV == \"ww3\" and $MOM6_WW3_CPL_METHOD == \"most\"": false
          }
       },
       "STK_BAND_COUPLER": {
