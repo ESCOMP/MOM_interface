@@ -1548,7 +1548,7 @@ Global:
             "[Boolean] default = True
             If true, step the barotropic velocity first and project
             out the velocity tendancy by 1+BEBT when calculating the
-            transport.  The default (false) is to use a predictor
+            transport.  The default (true) is to use a predictor
             continuity step to find the pressure field, and then
             to do a corrector continuity step using a weighted
             average of the old and new velocities, with weights

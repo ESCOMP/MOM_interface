@@ -1213,7 +1213,7 @@
          "value": true
       },
       "BT_PROJECT_VELOCITY": {
-         "description": "\"[Boolean] default = True\nIf true, step the barotropic velocity first and project\nout the velocity tendancy by 1+BEBT when calculating the\ntransport.  The default (false) is to use a predictor\ncontinuity step to find the pressure field, and then\nto do a corrector continuity step using a weighted\naverage of the old and new velocities, with weights\nof (1-BEBT) and BEBT.\"\n",
+         "description": "\"[Boolean] default = True\nIf true, step the barotropic velocity first and project\nout the velocity tendancy by 1+BEBT when calculating the\ntransport.  The default (true) is to use a predictor\ncontinuity step to find the pressure field, and then\nto do a corrector continuity step using a weighted\naverage of the old and new velocities, with weights\nof (1-BEBT) and BEBT.\"\n",
          "datatype": "logical",
          "units": "Boolean",
          "value": {
