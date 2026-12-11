@@ -299,7 +299,7 @@
     </options>
   </test>
   <!-- Regional MOM6 Tests (with and without BGC) -->
-  <test name="SMS_D_Ld2" grid="USER_RES" compset="CR_JRA_GLOFAS" testmods="mom/regional-base--mom/debug">
+  <test name="SMS_D_Ld2" grid="USER_RES" compset="CR_JRA" testmods="mom/regional-base--mom/debug">
     <machines>
       <machine name="derecho" compiler="intel" category="aux_mom"/>
       <machine name="derecho" compiler="intel" category="prebeta"/>
@@ -308,16 +308,7 @@
       <option name="wallclock">02:00:00</option>
     </options>
   </test>
-    <test name="ERS_Ld9" grid="USER_RES" compset="CR_JRA_GLOFAS" testmods="mom/regional-base">
-    <machines>
-      <machine name="derecho" compiler="intel" category="aux_mom"/>
-      <machine name="derecho" compiler="intel" category="prebeta"/>
-    </machines>
-    <options>
-      <option name="wallclock">02:00:00</option>
-    </options>
-  </test>
-  <test name="SMS_D_Ld2" grid="USER_RES" compset="CR1850MARBL_JRA_GLOFAS" testmods="mom/regional-bgc--mom/debug">
+  <test name="SMS_D_Ld2" grid="USER_RES" compset="CR1850MARBL_JRA" testmods="mom/regional-bgc--mom/debug">
     <machines>
       <machine name="derecho" compiler="intel" category="aux_mom"/>
       <machine name="derecho" compiler="intel" category="pr_mom"/>
@@ -328,17 +319,8 @@
       <option name="wallclock">02:00:00</option>
     </options>
   </test>
-    <test name="ERS_Ld9" grid="USER_RES" compset="CR1850MARBL_JRA_GLOFAS" testmods="mom/regional-bgc">
-    <machines>
-      <machine name="derecho" compiler="intel" category="aux_mom"/>
-      <machine name="derecho" compiler="intel" category="prebeta"/>
-    </machines>
-    <options>
-      <option name="wallclock">02:00:00</option>
-    </options>
-  </test>
   <!-- Regional MOM6 coupled to CICE, WW3 and MARBL -->
-  <test name="SMS_D_Ld2" grid="USER_RES" compset="GR_JRA_GLOFAS" testmods="mom/regional-ice--mom/debug">
+  <test name="SMS_D_Ld2" grid="USER_RES" compset="GR_JRA" testmods="mom/regional-ice--mom/debug">
     <machines>
       <machine name="derecho" compiler="intel" category="aux_mom"/>
       <machine name="derecho" compiler="intel" category="prealpha"/>
@@ -348,7 +330,7 @@
       <option name="wallclock">02:00:00</option>
     </options>
   </test>
-  <test name="SMS_D_Ld2" grid="USER_RES" compset="CWR_JRA_GLOFAS" testmods="mom/regional-wav--mom/debug">
+  <test name="SMS_D_Ld2" grid="USER_RES" compset="CWR_JRA" testmods="mom/regional-wav--mom/debug">
     <machines>
       <machine name="derecho" compiler="intel" category="aux_mom"/>
       <machine name="derecho" compiler="intel" category="prealpha"/>
@@ -358,17 +340,7 @@
       <option name="wallclock">02:00:00</option>
     </options>
   </test>
-  <test name="SMS_D_Ld2" grid="USER_RES" compset="GWR1850MARBL_JRA_GLOFAS" testmods="mom/regional-all--mom/debug">
-    <machines>
-      <machine name="derecho" compiler="intel" category="aux_mom"/>
-      <machine name="derecho" compiler="intel" category="prealpha"/>
-      <machine name="derecho" compiler="intel" category="prebeta"/>
-    </machines>
-    <options>
-      <option name="wallclock">02:00:00</option>
-    </options>
-  </test>
-  <test name="ERS_Ld9" grid="USER_RES" compset="GWR1850MARBL_JRA_GLOFAS" testmods="mom/regional-all">
+  <test name="SMS_D_Ld2" grid="USER_RES" compset="GWR1850MARBL_JRA" testmods="mom/regional-all--mom/debug">
     <machines>
       <machine name="derecho" compiler="intel" category="aux_mom"/>
       <machine name="derecho" compiler="intel" category="prealpha"/>
