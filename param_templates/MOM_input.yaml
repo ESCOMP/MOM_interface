@@ -102,16 +102,6 @@ Global:
             $MOM6_VERTICAL_GRID == "zstar_65L": 65
             $MOM6_VERTICAL_GRID in ["hycom1", "zstar_75L"]: 75
             $MOM6_VERTICAL_GRID == "sigma_shelf_zstar": 36
-    USE_LEGACY_DIABATIC_DRIVER:
-        description: |
-            "[Boolean] default = True
-            If true, use the a legacy version of the diabatic subroutine.
-            This is temporary and is needed avoid change in answers."
-        datatype: logical
-        units: Boolean
-        value:
-            $OCN_GRID in ["tx2_3v2", "tx2_3v3"]: False
-            $OCN_GRID == "tx2_0v1": False
     HREF_FOR_MLD:
         description: |
             "[m] default = 0.0
@@ -1555,10 +1545,10 @@ Global:
         value: True
     BT_PROJECT_VELOCITY:
         description: |
-            "[Boolean] default = False
+            "[Boolean] default = True
             If true, step the barotropic velocity first and project
             out the velocity tendancy by 1+BEBT when calculating the
-            transport.  The default (false) is to use a predictor
+            transport.  The default (true) is to use a predictor
             continuity step to find the pressure field, and then
             to do a corrector continuity step using a weighted
             average of the old and new velocities, with weights
@@ -1569,6 +1559,16 @@ Global:
             $OCN_GRID in ["tx2_3v2", "tx2_3v3"]: True
             $OCN_GRID == "tx2_0v1": True
             $OCN_GRID == "tx0.25v1": True
+    BT_NONLIN_STRESS:
+        description: |
+            "[Boolean] default = True
+            If true, use the full depth of the ocean at the start of the barotropic
+            step when calculating the surface stress contribution to the barotropic
+            accelerations.  Otherwise use the depth based on bathyT."
+        datatype: logical
+        units: Boolean
+        value:
+            $OCN_GRID in ["tx2_3v2", "tx2_3v3", "tx2_0v1"]: False
     BT_THICK_SCHEME:
         description: |
             "default = 'HYBRID'
@@ -3985,6 +3985,15 @@ Global:
         datatype: string
         value:
             $COMP_WAV == "ww3" and $MOM6_WW3_CPL_METHOD == "most": True
+    ROBUST_STOKES_PGF:
+        description: |
+            "[Boolean] default = True
+            If true, use expressions to calculate the Stokes-induced pressure gradient
+            anomalies that are more accurate in the limit of thin layers."
+        datatype: logical
+        units: Boolean
+        value:
+            $COMP_WAV == "ww3" and $MOM6_WW3_CPL_METHOD == "most": False
     STK_BAND_COUPLER:
         description: |
             default = 1
